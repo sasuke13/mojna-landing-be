@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: mojna-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mojna
+      POSTGRES_PASSWORD: mojna
+      POSTGRES_DB: mojna
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mojna -d mojna"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: mojna-api
+    restart: unless-stopped
+    ports:
+      - "${UVICORN_PORT:-8000}:8000"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://mojna:mojna@postgres:5432/mojna
+      UVICORN_HOST: 0.0.0.0
+      UVICORN_PORT: 8000
+      UVICORN_RELOAD: "false"
+      UVICORN_WORKERS: 1
+      UVICORN_TIMEOUT: 30
+      ADMIN_SESSION_SECRET: ${ADMIN_SESSION_SECRET:-change-me-in-production}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

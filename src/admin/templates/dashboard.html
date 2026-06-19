@@ -1,0 +1,105 @@
+{% extends "layout.html" %}
+
+{% block header %}
+  <div class="page-header">
+    <div class="row align-items-center">
+      <div class="col">
+        <h2 class="page-title django-admin-title">Site administration</h2>
+        <div class="text-muted">Manage site content, statistics, and marketing data.</div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block content %}
+  <style>
+    .django-admin-module .card-header {
+      background: #417690;
+      color: #fff;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+    }
+
+    .django-admin-table th {
+      background: #f8f9fa;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: #666;
+      width: 35%;
+    }
+
+    .django-admin-table td {
+      vertical-align: middle;
+    }
+
+    .django-admin-model-name {
+      font-weight: 500;
+    }
+
+    .django-admin-actions a {
+      margin-right: 0.75rem;
+      text-decoration: none;
+    }
+
+    .django-admin-actions a:hover {
+      text-decoration: underline;
+    }
+  </style>
+
+  {% if app_groups %}
+    {% for group in app_groups %}
+      <div class="col-12 col-xl-6 mb-3">
+        <div class="card django-admin-module">
+          <div class="card-header d-flex align-items-center gap-2">
+            {% if group.icon %}
+              <i class="{{ group.icon }}"></i>
+            {% endif %}
+            <span>{{ group.label }}</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-vcenter card-table django-admin-table mb-0">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for model in group.models %}
+                  <tr>
+                    <td class="django-admin-model-name">
+                      {% if model.icon %}
+                        <i class="{{ model.icon }} me-1 text-muted"></i>
+                      {% endif %}
+                      {{ model.label }}
+                    </td>
+                    <td class="text-end django-admin-actions">
+                      {% if model.can_add %}
+                        <a href="{{ url_for(__name__ ~ ':create', identity=model.identity) }}">Add</a>
+                      {% endif %}
+                      {% if model.can_change %}
+                        <a href="{{ url_for(__name__ ~ ':list', identity=model.identity) }}">
+                          Change{% if model.count %} ({{ model.count }}){% endif %}
+                        </a>
+                      {% endif %}
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="col-12">
+      <div class="card">
+        <div class="card-body">
+          <p class="text-muted mb-0">No models are available for your account.</p>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+{% endblock %}
