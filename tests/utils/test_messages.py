@@ -1,4 +1,5 @@
 from src.utils.messages import (
+    build_cal_com_webhook_message,
     build_calendly_click_message,
     build_form_submission_message,
     format_context,
@@ -48,3 +49,31 @@ class TestMessageUtils:
         assert "Email: jane@example.com" in message
         assert "2026-06-25, 2026-06-26" in message
         assert "Need a discovery call" in message
+
+    def test_build_cal_com_webhook_message_for_booking_created(self) -> None:
+        message = build_cal_com_webhook_message(
+            "BOOKING_CREATED",
+            {
+                "uid": "booking_abc123",
+                "title": "30 Minute Meeting",
+                "status": "ACCEPTED",
+                "startTime": "2024-03-20T15:00:00Z",
+                "endTime": "2024-03-20T15:30:00Z",
+                "location": "https://meet.google.com/abc",
+                "organizer": {
+                    "name": "John Doe",
+                    "email": "john@example.com",
+                },
+                "attendees": [
+                    {
+                        "name": "Jane Smith",
+                        "email": "jane@example.com",
+                    }
+                ],
+            },
+        )
+
+        assert "New Cal.com booking" in message
+        assert "booking_abc123" in message
+        assert "Jane Smith <jane@example.com>" in message
+        assert "https://meet.google.com/abc" in message

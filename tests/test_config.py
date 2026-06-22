@@ -61,3 +61,4 @@ class TestSettings:
     def test_telegram_settings_default_to_none(self, test_settings: Settings) -> None:
         assert test_settings.telegram_bot_token is None
         assert test_settings.telegram_chat_id is None
+        assert test_settings.cal_com_webhook_secret is None

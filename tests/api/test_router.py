@@ -9,3 +9,4 @@ class TestApiRouter:
 
         assert "/api/submissions" in paths
         assert "/api/tracking/calendly-click" in paths
+        assert "/api/webhooks/cal-com" in paths
