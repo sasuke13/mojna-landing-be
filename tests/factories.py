@@ -15,6 +15,7 @@ class SettingsFactory:
             "admin_session_secret": "test-admin-secret",
             "telegram_bot_token": None,
             "telegram_chat_id": None,
+            "cal_com_webhook_secret": None,
         }
         defaults.update(overrides)
         return Settings(**defaults)

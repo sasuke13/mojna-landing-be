@@ -2,6 +2,7 @@ from unittest.mock import AsyncMock
 
 from src.repositories.submissions import SubmissionRepository
 from src.repositories.tracking import RawEventRepository, ReferralLinkRepository
+from src.services.cal_com import CalComWebhookService
 from src.services.notifications import TelegramNotificationService
 from src.services.submissions import SubmissionService
 from src.services.tracking import TrackingService
@@ -24,5 +25,11 @@ class ServiceTestBuilder:
     def build_submission_service(self) -> SubmissionService:
         return SubmissionService(
             submission_repository=self.submission_repository,
+            notification_service=self.notification_service,
+        )
+
+    def build_cal_com_webhook_service(self) -> CalComWebhookService:
+        return CalComWebhookService(
+            raw_event_repository=self.raw_event_repository,
             notification_service=self.notification_service,
         )

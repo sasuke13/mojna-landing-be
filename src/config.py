@@ -18,6 +18,7 @@ class Settings(BaseSettings):
 
     telegram_bot_token: str | None = None
     telegram_chat_id: str | None = None
+    cal_com_webhook_secret: str | None = None
 
     @computed_field  # type: ignore[prop-decorator]
     @property

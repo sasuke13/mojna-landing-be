@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from src.config import Settings
 from src.repositories.submissions import SubmissionRepository
 from src.repositories.tracking import RawEventRepository, ReferralLinkRepository
+from src.services.cal_com import CalComWebhookService
 from src.services.notifications import TelegramNotificationService
 from src.services.submissions import SubmissionService
 from src.services.tracking import TrackingService
@@ -56,3 +57,19 @@ def get_tracking_service(
 
 
 TrackingServiceDep = Annotated[TrackingService, Depends(get_tracking_service)]
+
+
+def get_cal_com_webhook_service(
+    session: DbSession,
+    notification_service: NotificationServiceDep,
+) -> CalComWebhookService:
+    return CalComWebhookService(
+        raw_event_repository=RawEventRepository(session),
+        notification_service=notification_service,
+    )
+
+
+CalComWebhookServiceDep = Annotated[
+    CalComWebhookService,
+    Depends(get_cal_com_webhook_service),
+]
