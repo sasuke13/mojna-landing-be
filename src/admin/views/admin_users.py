@@ -1,6 +1,9 @@
+import structlog
 from starlette.requests import Request
 
 from src.admin.views.base import BaseAdminView
+
+logger = structlog.get_logger(__name__)
 
 
 class AdminUserView(BaseAdminView):
@@ -39,7 +42,15 @@ class AdminUserView(BaseAdminView):
 
     def is_accessible(self, request: Request) -> bool:
         user = getattr(request.state, "admin_user", None)
-        return user is not None and user.is_superuser
+        allowed = user is not None and user.is_superuser
+        if not allowed:
+            username = user.username if user is not None else None
+            logger.warning(
+                "admin_view_access_denied",
+                view="AdminUserView",
+                username=username,
+            )
+        return allowed
 
     def can_create(self, request: Request) -> bool:
         return False

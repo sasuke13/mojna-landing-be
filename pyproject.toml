@@ -6,7 +6,7 @@ authors = [
     {name = "bogd1",email = "bgnydyn@gmail.com"}
 ]
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.13,<3.15"
 dependencies = [
     "fastapi (>=0.137.2,<0.138.0)",
     "pydantic (>=2.13.4,<3.0.0)",
@@ -21,7 +21,10 @@ dependencies = [
     "starlette-admin (>=0.16.1,<0.17.0)",
     "structlog (>=26.1.0,<27.0.0)",
     "bcrypt (>=4.2.0,<5.0.0)",
-    "itsdangerous (>=2.2.0,<3.0.0)"
+    "itsdangerous (>=2.2.0,<3.0.0)",
+    "email-validator (>=2.2.0,<3.0.0)",
+    "aiogram (>=3.28.0,<4.0.0)",
+    "greenlet (>=3.5.2,<4.0.0)",
 ]
 
 [tool.poetry]
@@ -33,6 +36,29 @@ entrypoint = "src.main:app"
 [tool.poetry.group.dev.dependencies]
 ruff = ">=0.15.18,<0.16.0"
 mypy = "^2.1.0"
+pytest = ">=8.3.0,<9.0.0"
+pytest-cov = ">=7.1.0,<8.0.0"
+pytest-asyncio = ">=0.26.0,<0.27.0"
+httpx = ">=0.28.1,<0.29.0"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = [
+    "ignore:.*HTTP_422_UNPROCESSABLE_ENTITY.*:starlette.exceptions.StarletteDeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["src"]
+omit = [
+    "src/admin/*",
+    "src/scripts/*",
+]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
 
 [tool.mypy]
 python_version = "3.13"

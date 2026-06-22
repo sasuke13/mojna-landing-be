@@ -1,3 +1,5 @@
+import src.patches  # isort: skip  # noqa: F401
+
 from starlette.middleware import Middleware
 from starlette.middleware.sessions import SessionMiddleware
 from starlette_admin.contrib.sqla import Admin
