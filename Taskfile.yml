@@ -41,3 +41,10 @@ tasks:
     desc: Run tests with coverage
     cmds:
       - poetry run pytest --cov=src --cov-report=term-missing
+
+  ci:
+    desc: Run the same checks as GitHub Actions locally
+    cmds:
+      - poetry run ruff check .
+      - poetry run mypy src migrations
+      - poetry run pytest --cov=src --cov-report=term-missing
