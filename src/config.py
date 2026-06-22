@@ -16,6 +16,9 @@ class Settings(BaseSettings):
     uvicorn_timeout: int = 30
     admin_session_secret: str
 
+    telegram_bot_token: str | None = None
+    telegram_chat_id: str | None = None
+
     @computed_field  # type: ignore[prop-decorator]
     @property
     def database_url_async(self) -> str:

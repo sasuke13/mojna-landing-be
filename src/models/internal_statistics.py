@@ -30,10 +30,10 @@ class RawEvent(Base):
     __tablename__ = "raw_events"
 
     event_data: Mapped[dict] = mapped_column(JSON, default=dict)
-    referral_id: Mapped[UUID] = mapped_column(
+    referral_id: Mapped[UUID | None] = mapped_column(
         Uuid,
         ForeignKey("referral_links.id", ondelete="CASCADE"),
-        nullable=False,
+        nullable=True,
         index=True,
     )
 
