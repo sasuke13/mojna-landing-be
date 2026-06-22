@@ -16,6 +16,14 @@ from tests.factories import (
     SettingsFactory,
     SubmissionFactory,
 )
+from tests.support.telegram import TelegramBotTestHelper
+
+
+@pytest.fixture(autouse=True)
+def mock_telegram_bot():
+    """Never call the real Telegram API during tests."""
+    with TelegramBotTestHelper().patch_bot():
+        yield
 
 
 @pytest.fixture

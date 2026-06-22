@@ -13,6 +13,8 @@ class SettingsFactory:
         defaults: dict[str, Any] = {
             "database_url": "postgresql+asyncpg://mojna:mojna@localhost:5432/mojna",
             "admin_session_secret": "test-admin-secret",
+            "telegram_bot_token": None,
+            "telegram_chat_id": None,
         }
         defaults.update(overrides)
         return Settings(**defaults)

@@ -27,6 +27,11 @@ tasks:
     cmds:
       - poetry run alembic upgrade head
 
+  create-admin:
+    desc: "Create an admin user (task create-admin -- --username admin)"
+    cmds:
+      - poetry run python -m src.scripts.create_admin {{.CLI_ARGS}}
+
   docker-run:
     desc: Start Postgres and API with Docker Compose
     cmds:
